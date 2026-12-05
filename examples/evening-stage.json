@@ -1,0 +1,11 @@
+{
+  "venue": "Riverside Hall",
+  "event_day": "Winter concert",
+  "start": "19:30",
+  "stage_lead": "Concert desk",
+  "tracks": [
+    {"song_id": "lantern", "duration_seconds": 138, "cue": "House lights to half, then the first note"},
+    {"song_id": "river", "duration_seconds": 101, "accompanist": "Piano", "cue": "Start on the conductor's open palm"},
+    {"song_id": "coda", "duration_seconds": 166, "accompanist": "Piano", "cue": "Hold the last chord for the bow"}
+  ]
+}

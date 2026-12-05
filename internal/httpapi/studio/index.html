@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChoirCarry</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <p class="product">ChoirCarry</p>
+      <h1 id="concert">Concert desk</h1>
+    </div>
+    <div id="context-label"></div>
+  </header>
+  <main>
+    <p id="global-status" role="status"></p>
+    <nav aria-label="Concert desk" class="navigation">
+      <button type="button" aria-pressed="true" data-view="program">Program</button>
+      <button type="button" aria-pressed="false" data-view="casting">Casting desk</button>
+      <button type="button" aria-pressed="false" data-view="runbook">Stage book</button>
+    </nav>
+    <section id="program" aria-labelledby="program-title">
+      <div class="page-head">
+        <div>
+          <h2 id="program-title">Concert program</h2>
+          <p id="program-count" class="note"></p>
+        </div>
+        <label class="control">Singer filter <input id="singer-filter" type="search" placeholder="Name or voice"></label>
+      </div>
+      <div class="desk-columns">
+        <div id="song-list" class="song-list"></div>
+        <section class="side-panel">
+          <h3>Singers</h3>
+          <div id="singer-list"></div>
+        </section>
+      </div>
+    </section>
+    <section id="casting" hidden aria-labelledby="cast-title">
+      <div class="page-head">
+        <div>
+          <h2 id="cast-title">Casting desk</h2>
+          <p class="note">Preview a lineup or publish it for the stage desk.</p>
+        </div>
+        <div class="buttons">
+          <button id="preview" type="button">Preview lineup</button>
+          <button id="publish" class="primary" type="button">Publish lineup</button>
+        </div>
+      </div>
+      <div class="desk-columns">
+        <div>
+          <form id="pin-form" class="side-panel">
+            <h3>Requests for particular chairs</h3>
+            <div class="field-row">
+              <label class="control">Song <select name="song" required></select></label>
+              <label class="control">Chair <select name="chair" required></select></label>
+              <label class="control">Singer <select name="singer" required></select></label>
+              <button type="submit">Add request</button>
+            </div>
+            <p id="pin-status" role="status"></p>
+            <div id="pin-list"></div>
+          </form>
+          <div id="cast-result"></div>
+        </div>
+        <section class="side-panel">
+          <div class="section-title"><h3>Publications</h3><button id="refresh" type="button">Refresh</button></div>
+          <div id="published-list"></div>
+        </section>
+      </div>
+    </section>
+    <section id="runbook" hidden aria-labelledby="stage-title">
+      <div class="page-head">
+        <div><h2 id="stage-title">Stage book</h2><p id="stage-context" class="note"></p></div>
+        <div class="buttons">
+          <a id="casting-export" class="button" hidden>Export casting CSV</a>
+          <a id="cue-export" class="button" hidden>Export cues CSV</a>
+          <button id="print-cues" type="button" disabled>Print stage book</button>
+        </div>
+      </div>
+      <div id="choose-edition" class="side-panel">
+        <div class="field-row">
+          <label class="control">Published plan <select id="plan-select"></select></label>
+          <label class="control">Edition <select id="revision-select"></select></label>
+          <label class="control">Show song <select id="song-focus"></select></label>
+        </div>
+        <p id="stage-status" role="status"></p>
+      </div>
+      <div id="stage-result"></div>
+      <div id="stage-tools" class="desk-columns" hidden>
+        <section class="side-panel">
+          <h3>Revision comparison</h3>
+          <p class="note">Compare two published editions of this plan.</p>
+          <label class="control">Compare against <select id="against"></select></label>
+          <div id="comparison"></div>
+        </section>
+        <section class="side-panel">
+          <h3>Report a withdrawal</h3>
+          <p class="note">This updates the latest published plan.</p>
+          <form id="withdraw">
+            <label class="control">Singer <select name="singer" required></select></label>
+            <button class="primary" type="submit">Revise lineup</button>
+          </form>
+          <p id="withdraw-result" role="status"></p>
+        </section>
+      </div>
+      <section id="crew-panel" class="side-panel" hidden>
+        <h3>Stage desk notes</h3>
+        <form id="crew-note" class="field-row">
+          <label class="control">Song <select name="song"></select></label>
+          <label class="control">Desk
+            <select name="desk">
+              <option value="front">Front of house</option>
+              <option value="backstage">Backstage</option>
+              <option value="accompanist">Accompanist</option>
+            </select>
+          </label>
+          <label class="control note-field">Note <input name="message" required maxlength="240"></label>
+          <button type="submit">Add note</button>
+        </form>
+        <p id="crew-status" role="status"></p>
+        <div id="crew-notes"></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="candidate-dialog">
+    <div class="section-title"><h2 id="candidate-title">Chair eligibility</h2><button type="button" id="close-candidates">Close</button></div>
+    <p id="candidate-notice" role="status"></p>
+    <div id="candidate-table"></div>
+  </dialog>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

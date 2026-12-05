@@ -1,0 +1,47 @@
+{
+  "title": "Riverside winter concert",
+  "singers": [
+    {
+      "id": "lina", "name": "Lina", "home": "A", "covers": ["S"],
+      "range": {"low": 50, "high": 74}, "switch_seconds": 12
+    },
+    {
+      "id": "vera", "name": "Vera", "home": "S", "covers": [],
+      "range": {"low": 60, "high": 81}, "switch_seconds": 10
+    },
+    {
+      "id": "ren", "name": "Ren", "home": "T", "covers": ["A"],
+      "range": {"low": 46, "high": 70}, "switch_seconds": 20,
+      "moves": [{"from": "A", "to": "T", "seconds": 9}, {"from": "T", "to": "A", "seconds": 14}]
+    },
+    {
+      "id": "kai", "name": "Kai", "home": "B", "covers": [],
+      "range": {"low": 38, "high": 59}, "switch_seconds": 15
+    }
+  ],
+  "songs": [
+    {
+      "id": "lantern", "title": "Lantern Round", "gap_before_seconds": 0,
+      "chairs": [
+        {"id": "top", "voice": "S", "range": {"low": 64, "high": 78}},
+        {"id": "inner", "voice": "A", "range": {"low": 55, "high": 68}},
+        {"id": "ground", "voice": "B", "range": {"low": 42, "high": 56}}
+      ]
+    },
+    {
+      "id": "river", "title": "The River Answers", "gap_before_seconds": 9,
+      "chairs": [
+        {"id": "inner", "voice": "A", "range": {"low": 52, "high": 64}},
+        {"id": "answer", "voice": "T", "range": {"low": 50, "high": 66}}
+      ]
+    },
+    {
+      "id": "coda", "title": "Homeward Coda", "gap_before_seconds": 12,
+      "chairs": [
+        {"id": "top", "voice": "S", "range": {"low": 64, "high": 74}},
+        {"id": "answer", "voice": "T", "range": {"low": 50, "high": 68}},
+        {"id": "ground", "voice": "B", "range": {"low": 40, "high": 55}}
+      ]
+    }
+  ]
+}
