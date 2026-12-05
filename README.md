@@ -65,3 +65,24 @@ A chair's `range` is the lowest and highest notes required, inclusive. The singe
 The exact planner minimizes empty chairs, then changed chairs on withdrawal, then voice changes, then cover assignments. It breaks remaining ties deterministically using song chair order and singer ID. The solver enumerates arrangements and has a fixed operation budget for small choirs. If the budget is exhausted it returns 422 and issues no partial result. Input limits are 24 songs, 32 singers and eight chairs per song. Dense inputs can hit the planning budget well below those limits.
 
 An empty chair records the count of active, individually qualified singers and whether they are occupied in that song or blocked by adjacent changes in the selected arrangement. The reason describes the selected arrangement. It does not assert that a single seat was individually impossible in every feasible plan.
+
+## Borrowing from a neighbouring choir
+
+Two adjacent programs sometimes cover a temporary absence by borrowing singers from a neighbouring choir. The count of empty chairs is not the number of singers to ask for: a guest who can change voice inside the interval may cover one chair in each song, while one singer can never hold two chairs in the same song.
+
+`loandesk` is a read-only advisory command. It derives the empty chairs from a set of withdrawals with the same exact planner the service uses, then recommends the fewest borrowed singers that staff those chairs under range, approved-voice, one-chair-per-song and change-window rules. It never opens the plan ledger, so the issued edition the stage desk is using is left untouched.
+
+```sh
+go run ./cmd/loandesk \
+  -program examples/evening.json \
+  -neighbors examples/northside-neighbors.json \
+  -withdrawn ren,kai,lina \
+  -songs lantern,river
+```
+
+`-songs` must name adjacent songs in program order and defaults to the first two. `-withdrawn` is a comma-separated list of home singer IDs; pass `-out path.json` to also save the machine-readable recommendation. The text summary lists, per empty chair, how many neighbours fit by home voice, by cover, by range and by voice approval, and marks any chair that stays empty with the reason. Each borrowed singer's route names the exact chair they fill in every song, with the required change time and available window when they switch voice between the two songs.
+
+The objective fills the most chairs first, then uses the fewest distinct guests, then prefers fewer cross-song voice changes; ties resolve deterministically by singer ID. `exact` in the JSON is `false` only if the fixed search budget is reached, in which case the figures are the best arrangement seen rather than a proven minimum. If no neighbour can staff a chair it is returned under `remaining_gaps` instead of being silently dropped.
+
+A neighbour roster is a separate file with the same per-singer fields as the program (`home`, `covers`, `range`, `switch_seconds`, optional directed `moves`), plus an optional `choir` label. A guest ID may not match a home singer ID.
+

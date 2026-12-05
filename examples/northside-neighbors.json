@@ -1,0 +1,62 @@
+{
+  "title": "Northside Choral Society (neighbour choir)",
+  "neighbors": [
+    {
+      "id": "nora",
+      "name": "Nora North",
+      "choir": "Northside Choral Society",
+      "home": "S",
+      "covers": ["A"],
+      "range": {"low": 55, "high": 80},
+      "switch_seconds": 10,
+      "moves": [{"from": "S", "to": "A", "seconds": 8}, {"from": "A", "to": "S", "seconds": 11}]
+    },
+    {
+      "id": "owen",
+      "name": "Owen Oak",
+      "choir": "Northside Choral Society",
+      "home": "B",
+      "covers": ["A", "T"],
+      "range": {"low": 40, "high": 67},
+      "switch_seconds": 16,
+      "moves": [{"from": "B", "to": "A", "seconds": 7}, {"from": "A", "to": "T", "seconds": 12}]
+    },
+    {
+      "id": "pia",
+      "name": "Pia Pine",
+      "choir": "Northside Choral Society",
+      "home": "A",
+      "covers": [],
+      "range": {"low": 53, "high": 68},
+      "switch_seconds": 9
+    },
+    {
+      "id": "quinn",
+      "name": "Quinn Quill",
+      "choir": "Northside Choral Society",
+      "home": "T",
+      "covers": [],
+      "range": {"low": 47, "high": 69},
+      "switch_seconds": 8
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa Reed",
+      "choir": "Northside Choral Society",
+      "home": "A",
+      "covers": ["T"],
+      "range": {"low": 50, "high": 66},
+      "switch_seconds": 14,
+      "moves": [{"from": "A", "to": "T", "seconds": 13}]
+    },
+    {
+      "id": "sol",
+      "name": "Sol Stone",
+      "choir": "Northside Choral Society",
+      "home": "S",
+      "covers": ["B"],
+      "range": {"low": 62, "high": 79},
+      "switch_seconds": 12
+    }
+  ]
+}
